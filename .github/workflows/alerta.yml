@@ -1,0 +1,14 @@
+name: enviar-alerta
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  notificar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Enviar alerta a ntfy
+        run: |
+          curl -d "Se subió código a la rama main del repositorio (Práctica Integración Continua)" https://ntfy.sh/devops-itla
